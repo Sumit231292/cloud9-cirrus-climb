@@ -59,7 +59,7 @@ Event games live or die on the first five seconds. Clear targets, a visible cloc
 ## Play and source
 
 - Play: https://stiped-cabin-39.beacon.host/  **[AUTHOR: confirm this preview is still live, or paste the claimed/production URL]**
-- Source: **[AUTHOR: paste the repository URL]**
+- Source: https://github.com/Sumit231292/cloud9-cirrus-climb
 - License: MIT
 
 ---

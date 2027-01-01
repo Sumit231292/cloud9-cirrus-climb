@@ -12,6 +12,8 @@ Live preview: [https://stiped-cabin-39.beacon.host/](https://stiped-cabin-39.bea
 
 That anonymous host stays up through **31 January 2027**. Claim it from the Beacon dashboard if the booth needs a longer-lived link, or deploy `dist/` to any static host using the steps below.
 
+Source: [https://github.com/Sumit231292/cloud9-cirrus-climb](https://github.com/Sumit231292/cloud9-cirrus-climb)
+
 ## Features
 
 - 45–60 second reaction / aim climb with mouse **and** touch
@@ -30,6 +32,8 @@ That anonymous host stays up through **31 January 2027**. Claim it from the Beac
 Requirements: Node.js 20+ and npm. The project opens cleanly in **JetBrains WebStorm**.
 
 ```bash
+git clone https://github.com/Sumit231292/cloud9-cirrus-climb.git
+cd cloud9-cirrus-climb
 npm install
 npm run dev
 ```
