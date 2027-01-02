@@ -40,6 +40,7 @@ import {
   formatScore,
   gleamChance,
   haloChance,
+  isComboMilestone,
   layerForAltitude,
   maxTargets,
   nextCombo,
@@ -446,6 +447,9 @@ export class Game {
     this.hits += 1;
     this.audio.playHit(this.combo);
     this.float(target.x, target.y - 10, `${hit.label}  x${hit.multiplier}`, "#fff4c2");
+    if (isComboMilestone(this.combo)) {
+      this.float(target.x, target.y - 44, `COMBO x${this.combo}!`, "#ffe58a");
+    }
     this.burst(target.x, target.y, target.kind === "halo" ? 170 : 200, 16);
   }
 

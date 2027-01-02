@@ -3,6 +3,7 @@ import {
   applyTime,
   comboMultiplier,
   decoyChance,
+  isComboMilestone,
   layerForAltitude,
   nextCombo,
   scoreHit,
@@ -23,6 +24,11 @@ describe("comboMultiplier", () => {
     expect(comboMultiplier(5)).toBe(2);
     expect(comboMultiplier(10)).toBe(3);
     expect(comboMultiplier(18)).toBe(4);
+  });
+
+  it("marks only the hits that unlock a new multiplier tier", () => {
+    expect([3, 5, 10, 18].map(isComboMilestone)).toEqual([true, true, true, true]);
+    expect([2, 4, 9, 17, 19].map(isComboMilestone)).toEqual([false, false, false, false, false]);
   });
 });
 

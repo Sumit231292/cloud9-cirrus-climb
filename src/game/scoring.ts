@@ -9,6 +9,10 @@ export function comboMultiplier(combo: number): number {
   return 1;
 }
 
+export function isComboMilestone(combo: number): boolean {
+  return comboMultiplier(combo) > comboMultiplier(combo - 1);
+}
+
 export function nextCombo(current: number, hit: boolean): number {
   return hit ? current + 1 : 0;
 }
