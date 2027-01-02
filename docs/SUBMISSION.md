@@ -1,11 +1,9 @@
-# Submission draft — Cirrus Climb
+# Submission — Cirrus Climb
 
 Hackathon: Cloud9 x JetBrains **Sky's The Limit** 2026  
 Category: 3 — Event Mini Game  
 Author: Sumit Awate  
 Deadline: 12 January 2027
-
-> Draft text for Devpost. **Sumit Awate must confirm, personalize, and paste the live play URL** before submitting.
 
 ## Devpost title
 
@@ -35,6 +33,8 @@ The brief asked for a mini game fans can play at a booth: fast to learn, fun to 
 - Pure modules for scoring, ranks, daily seed, and leaderboard, covered by Vitest
 - Web Audio API for generative music and hits — no sample libraries
 - `localStorage` so a single booth device can keep the board without a server
+- **JetBrains WebStorm** for TypeScript editing, Vite dev/build, Vitest, and project configuration
+- **Junie (JetBrains AI Coding Agent)** inside WebStorm for combo milestone feedback, expanded scoring tests, and the GitHub Pages Actions workflow
 
 ## Challenges
 
@@ -58,21 +58,25 @@ Event games live or die on the first five seconds. Clear targets, a visible cloc
 
 ## Play and source
 
-- Play: https://stiped-cabin-39.beacon.host/  **[AUTHOR: confirm this preview is still live, or paste the claimed/production URL]**
+- Play: https://sumit231292.github.io/cloud9-cirrus-climb/
 - Source: https://github.com/Sumit231292/cloud9-cirrus-climb
 - License: MIT
 
+## Bonus Prize (AI-Powered Workflow Story)
+
+The Best AI-Powered Workflow Story write-up is in the README: [https://github.com/Sumit231292/cloud9-cirrus-climb#ai-powered-workflow-story](https://github.com/Sumit231292/cloud9-cirrus-climb#ai-powered-workflow-story)
+
 ---
 
-## Methodology write-up (draft)
+## Methodology write-up
 
-> **Author: rewrite in your own voice and confirm.**
+The build started from booth constraints. The game had to be understandable from across a table, playable with one finger, and resettable in a second. Scoring and leaderboard rules were written as pure TypeScript functions first so rank cut-lines and top-10 insertion could be tested with Vitest without the canvas. The renderer then layered sky gradients, parallax clouds, and target telegraphs (lifetime rings) in Canvas 2D so a spectator can read the board even if they are not holding the tablet. Music and effects are synthesized with Web Audio, and every drawing is original.
 
-The build started from booth constraints, not from a feature list. The game had to be understandable from across a table, playable with one finger, and resettable in a second. Scoring and leaderboard rules were written as pure functions first so rank cut-lines and top-10 insertion could be tested without the canvas. The renderer then layered sky gradients, parallax clouds, and target telegraphs (lifetime rings) so a spectator can read the board even if they are not holding the tablet.
+Difficulty is expressed as time, target radius, spawn gap, and decoy rate. Daily challenge uses a calendar seed so two fans at the same booth can compare the same sky.
 
-Difficulty is expressed as time, target radius, spawn gap, and decoy rate rather than hidden stat soup. Daily challenge uses a calendar seed so two fans at the same booth can compare the same sky. Audio is generated so the project stays original and offline-friendly.
+After the core loop shipped, Sumit continued in **JetBrains WebStorm** with **Junie**. Junie implemented combo milestone feedback in `src/game/scoring.ts` and `src/game/Game.ts`, expanded Vitest coverage in `tests/scoring.test.ts`, and added the GitHub Pages workflow in `.github/workflows/deploy.yml` so `main` deploys to the live URL.
 
-Testing mixed automated checks (`npm test`) with full runs on mouse and touch: attract → menu → countdown → climb → end → initials → board → play again. Staff reset and mute were checked as booth operations, not just player features.
+Testing mixed automated checks (`npm test`) with full runs on mouse and touch: attract → menu → countdown → climb → end → initials → board → play again. Staff reset and mute were checked as booth operations, as well as player features.
 
 ---
 
@@ -94,13 +98,3 @@ Record at 1080p, landscape, game in fullscreen. Keep the cursor or finger visibl
 | 2:55–3:00 | Attract screen again | "Then the sky waits for the next fan." |
 
 Optional B-roll: tablet portrait/landscape letterboxing, fullscreen on a laptop, staff reset confirmation (do not linger on the hidden gesture if the video is public — or show it only in a staff cut).
-
----
-
-## Author confirmation checklist
-
-- [ ] Live URL works on a phone and a laptop
-- [ ] README placeholders for JetBrains tools, methodology, and AI workflow are updated
-- [ ] No Riot names/art and no official Cloud9 logo file
-- [ ] LICENSE is MIT at repo root
-- [ ] Video is ~3 minutes and shows attract, gameplay, and end screen

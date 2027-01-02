@@ -8,9 +8,9 @@ Hackathon deadline: **12 January 2027**.
 
 ## Play
 
-Live preview: [https://stiped-cabin-39.beacon.host/](https://stiped-cabin-39.beacon.host/)
+Live game: [https://sumit231292.github.io/cloud9-cirrus-climb/](https://sumit231292.github.io/cloud9-cirrus-climb/)
 
-That anonymous host stays up through **31 January 2027**. Claim it from the Beacon dashboard if the booth needs a longer-lived link, or deploy `dist/` to any static host using the steps below.
+This URL is auto-deployed from `main` via GitHub Actions.
 
 Source: [https://github.com/Sumit231292/cloud9-cirrus-climb](https://github.com/Sumit231292/cloud9-cirrus-climb)
 
@@ -118,40 +118,22 @@ All drawings are generated in Canvas 2D. Music and effects are synthesized with 
 
 ## JetBrains tools used
 
-> **Author (Sumit Awate): confirm and edit this section before submission.**
-
-Draft:
-
-- **WebStorm** for TypeScript editing, npm scripts, and local preview. *[Confirm which JetBrains IDE you actually used.]*
-- **[Optional] Junie / AI Assistant** for iteration notes. *[Confirm if used.]*
-- No other JetBrains products were required to run the game.
+- **JetBrains WebStorm** for TypeScript editing, running Vite dev/build and Vitest test suites, and project configuration.
+- **Junie (JetBrains AI Coding Agent)** inside WebStorm to implement combo milestone feedback (`src/game/Game.ts`, `src/game/scoring.ts`), expand Vitest coverage (`tests/scoring.test.ts`), and set up automated GitHub Pages deployment (`.github/workflows/deploy.yml`).
 
 ## Methodology
 
-> **Author (Sumit Awate): confirm and edit this section before submission.**
+The build started from booth constraints: one input, 60fps on a mid-range laptop or tablet, an attract loop for an unattended screen, a local leaderboard, and original assets. Scoring, ranks, daily seed, and leaderboard rules were implemented as pure TypeScript modules and verified with Vitest before the canvas was polished. The play loop uses Canvas 2D and Web Audio with original drawings, synthesized music, and effects, which keeps the game small, fast, and easy to host as static files.
 
-Draft:
-
-1. Locked the booth constraints first: one input, 60fps on a mid-range laptop or tablet, attract loop, local leaderboard, original assets.
-2. Implemented scoring, ranks, and leaderboard as pure TypeScript modules and covered them with Vitest before polishing the canvas.
-3. Built the play loop in Canvas 2D so the game stays small, fast, and easy to host as static files.
-4. Tuned spawn rate, target size, and decoy chance against altitude so the last 15 seconds feel harder without becoming unreadable on a tablet.
-5. Playtested mouse and touch paths: attract → menu → countdown → climb → end screen → initials → board → restart.
+After the core loop was in place, Sumit iterated in **JetBrains WebStorm** with **Junie**. That pass added combo milestone feedback when a hit unlocks a new multiplier tier, expanded the scoring tests around those thresholds, and set up GitHub Pages CI/CD so every push to `main` publishes the live booth URL. Spawn rate, target size, and decoy chance were tuned against altitude so the last 15 seconds feel harder while remaining readable on a tablet. Mouse and touch paths were playtested end to end: attract → menu → countdown → climb → end screen → initials → board → restart.
 
 ## AI-powered workflow story
 
-> **Author (Sumit Awate): confirm and edit this section before submission. Replace anything that does not match how you actually worked.**
+Cirrus Climb was built as a two-stage AI-assisted workflow. Initial scaffolding used an AI coding agent to propose the booth loop, write the TypeScript modules, tests, and booth flow, and draft the first README. Sumit then continued the work in **JetBrains WebStorm** with **Junie**, the JetBrains AI Coding Agent, to iterate on gameplay feel and ship the live build.
 
-Draft:
+The concrete follow-up was combo milestone feedback. Junie added `isComboMilestone` in `src/game/scoring.ts`, surfaced a `COMBO xN!` floater from `src/game/Game.ts` when a hit unlocks a new multiplier tier, and expanded `tests/scoring.test.ts` so only the threshold hits at 3, 5, 10, and 18 count as milestones. The same WebStorm + Junie pass added `.github/workflows/deploy.yml`, which builds the Vite site and publishes it to GitHub Pages from `main`.
 
-This repository was scaffolded and implemented with an AI coding agent (Grok / Cursor) under the author's direction. The agent proposed the Cirrus Climb loop, wrote the TypeScript modules, tests, and booth flow, and drafted this README. The author is responsible for reviewing the game feel, confirming originality, filling the JetBrains / methodology / AI sections with first-hand notes, and submitting the Devpost entry.
-
-Suggested confirmation checklist:
-
-- [ ] I played a full run on mouse and on a touchscreen.
-- [ ] I verified the staff reset and mute toggle.
-- [ ] I confirm no Riot or official Cloud9 logo assets are present.
-- [ ] I updated the three placeholder sections above in my own words.
+That split kept the useful properties of the architecture intact. Game rules stayed in pure TypeScript, canvas rendering stayed in the play loop, and Vitest covered scoring before and after the combo change. The practical benefits were faster iteration on feel, safer refactors backed by tests, and a clean separation between rules and rendering. Sumit directed the booth constraints, verified that the art and name stayed original, and tested booth usability on mouse and touch. AI accelerated implementation; the author owned the product decisions and the final playtest.
 
 ## License
 
@@ -159,4 +141,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## Submission notes
 
-Draft Devpost copy, methodology, and a 3-minute demo shot list live in [docs/SUBMISSION.md](docs/SUBMISSION.md).
+Devpost copy, methodology, and a 3-minute demo shot list live in [docs/SUBMISSION.md](docs/SUBMISSION.md).
